@@ -1,0 +1,5 @@
+CARPETA DE IMÁGENES
+
+Aquí va la foto de la portada (por ejemplo foto.jpg).
+Después, en js/config.js, escribe su nombre en la línea "src" (src: 'img/foto.jpg').
+Recomendado: formato JPG o WebP, menos de 500 KB.
