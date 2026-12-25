@@ -1,0 +1,167 @@
+/* Starafk · estilos */
+
+/* Fuentes alojadas en este mismo sitio (carpeta fonts/). Licencia SIL OFL 1.1: ver fonts/LICENCIA-FUENTES.txt */
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/PressStart2P-Regular.woff") format("woff"),
+       url("../fonts/PressStart2P-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/VT323-Regular.woff") format("woff"),
+       url("../fonts/VT323-Regular.ttf") format("truetype");
+}
+
+:root {
+  --ink: #14213d;
+  --card: #f2f8ff;
+  --text: #14213d;
+  --muted: #4a5f86;
+  --red: #d94f5c;
+  --gold: #ffd166;
+  --blue: #2b63b8;               /* contraste 5,9:1 con texto blanco (antes 4,2:1) */
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; background: #14213d; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100%; color: var(--text); font: 22px/1.35 "VT323", "Courier New", monospace; background: #1b2a5e; }
+.px { font-family: "Press Start 2P", "Courier New", monospace; }
+
+/* ---------- accesibilidad ---------- */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 10; transform: translateY(-250%); background: var(--gold); color: var(--ink); border: 4px solid var(--ink); padding: 10px 14px; font: .7rem/1.4 "Press Start 2P", "Courier New", monospace; text-decoration: none; }
+.skip:focus { transform: none; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.logo:focus-visible { outline-color: var(--gold); }
+#app:focus { outline: none; }
+
+/* ---------- fondo: cielo, bosque y nieve ---------- */
+#sky, #forest, #snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }
+#sky { background: linear-gradient(#0a1030, #1b2a5e 55%, #3b5a9a); }
+#stars { position: absolute; top: 10px; left: 10px; width: 3px; height: 3px; background: #fff; }
+#ground { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: #eaf4ff; border-top: 8px solid #fff; box-shadow: 0 -8px 0 0 #cfe3f7 inset; }
+#forest svg { display: block; shape-rendering: geometricPrecision; }
+.tr { position: absolute; }
+.f { position: absolute; top: -10px; background: #fff; animation: fall linear infinite; will-change: transform; }
+@keyframes fall { 0% { transform: translate(0, -10px); } 50% { transform: translate(14px, 55vh); } 100% { transform: translate(-6px, 108vh); } }
+@media (prefers-reduced-motion: reduce) { .f { animation: none; display: none; } }
+
+/* ---------- estructura ---------- */
+.wrap { position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+header { flex: none; text-align: center; padding: 44px 16px 20px; }
+.logo { display: inline-block; font-size: clamp(1.6rem, 8vw, 2.8rem); color: #fff; text-shadow: 4px 4px 0 var(--red), 8px 8px 0 var(--ink); text-decoration: none; letter-spacing: 2px; }
+.logo b { color: var(--gold); font-weight: 400; }
+.tag { display: inline-block; margin-top: 0; color: #bfe0ff; text-shadow: 2px 2px 0 var(--ink); font-size: 1.35rem; }
+main { width: 100%; max-width: 980px; flex: 1 0 auto; margin: 0 auto; padding: 12px 16px 40px; }
+
+/* ---------- barra de navegación ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink), 0 0 0 3px #fff, inset 0 0 0 3px #cfe3f7; padding: 8px 22px; margin-bottom: 36px; }
+.sh { flex: none; line-height: 0; }
+.sh svg { display: block; shape-rendering: crispEdges; }
+.lk { position: relative; display: flex; flex-wrap: nowrap; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.lk::-webkit-scrollbar { display: none; }
+.lk a:first-child { margin-left: auto; }
+.lk a:last-child { margin-right: auto; }
+.bar a { display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 0 5px; font-size: .78rem; white-space: nowrap; color: var(--ink); text-decoration: none; border: 3px solid transparent; }
+.bar a:hover { background: var(--gold); border-color: var(--ink); }
+.bar a.on { background: var(--blue); color: #fff; border-color: var(--ink); }
+@media (max-width: 560px) { .sh svg { width: 32px; height: auto; } .bar { padding: 6px 10px; } }
+
+/* ---------- portada ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: 26px; align-items: stretch; }
+.pic { position: relative; overflow: hidden; min-height: 260px; border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink), 0 0 0 3px #fff; background: linear-gradient(#14214f, #3b5a9a 72%, #eaf4ff 72%); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; }
+.pic svg { display: block; shape-rendering: crispEdges; }
+.list .card { padding: 12px 14px; margin-bottom: 22px; }
+.list .card:last-child { margin-bottom: 0; }
+.list h2 { font-size: .8rem; margin: 4px 0 6px; }
+.list p { font-size: 1.45rem; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 720px) { .cols { grid-template-columns: 1fr; } .pic { min-height: 220px; } }
+
+/* ---------- tarjetas y textos ---------- */
+.card { background: var(--card); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink), 0 0 0 3px #fff, inset 0 0 0 4px #cfe3f7; padding: 20px; margin-bottom: 26px; }
+.ev { border: 4px solid var(--ink); padding: 12px 14px; margin: 14px 0; background: #fff; }
+.ev.now { background: #d8ecff; box-shadow: inset 0 0 0 4px var(--blue); }
+.ev h2 { margin: 6px 0; }
+.ev p { margin: 0; }
+.meta { font-size: 1.25rem; color: var(--muted); }
+h2, h1 { font-family: "Press Start 2P", "Courier New", monospace; font-weight: 400; line-height: 1.6; margin: 8px 0 12px; overflow-wrap: anywhere; hyphens: auto; }
+h2 { font-size: .95rem; }
+h1 { font-size: 1.15rem; }
+h2 a { color: var(--ink); text-decoration: none; }
+h2 a:hover { color: var(--red); }
+p { margin: 0 0 12px; font-size: 1.5rem; }
+
+/* ---------- botones ---------- */
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 16px; text-decoration: none; font-family: "Press Start 2P", "Courier New", monospace; font-size: .7rem; }
+.btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.btn.g { background: var(--gold); color: var(--ink); margin-bottom: 20px; }
+
+/* ---------- pie: forma parte de la decoración inferior ----------
+   Va al final de la página, justo sobre la franja de nieve del fondo. Ya no es fijo,
+   así que nunca flota por encima de las entradas ni tapa nada al hacer scroll. */
+footer { flex: none; min-height: 44px; display: flex; align-items: flex-end; justify-content: center; padding: 0 16px 12px; margin: 0; text-align: center; color: var(--ink); font-size: clamp(1.1rem, 3.6vw, 1.35rem); line-height: 1.15; text-wrap: balance; }
+@media (max-width: 480px) { footer { padding: 0 72px 5px; line-height: 1.05; } }
+@media (max-width: 360px) { footer { padding: 0 52px 5px; } }
+
+/* ---------- cita (sección Normas) ---------- */
+.quote { margin: 22px auto 8px; max-width: 34em; text-align: center; }
+.quote blockquote { margin: 0; padding: 26px 20px; border: 4px solid var(--ink); background: #fff; box-shadow: inset 0 0 0 4px #d8ecff; }
+.quote blockquote p { margin: 0; font-size: 1.9rem; line-height: 1.25; }
+.quote figcaption { margin-top: 14px; font-size: 1.45rem; color: var(--muted); }
+
+/* ---------- pantallas pequeñas: títulos más ajustados para que no se corten ---------- */
+@media (max-width: 420px) { h1 { font-size: .95rem; } h2 { font-size: .8rem; } .quote blockquote p { font-size: 1.65rem; } }
+
+/* ---------- foto de la portada y su página ---------- */
+a.pic { text-decoration: none; color: inherit; }
+a.pic:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.pic-cta { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--blue); color: #fff; border: 4px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 10px 12px; font: .7rem/1.4 "Press Start 2P", "Courier New", monospace; }
+a.pic:hover .pic-cta { background: var(--gold); color: var(--ink); }
+.ph { margin: 0 0 22px; padding: 0; border: 4px solid var(--ink); background: linear-gradient(#14214f, #3b5a9a 72%, #eaf4ff 72%); display: flex; justify-content: center; align-items: flex-end; min-height: 220px; overflow: hidden; }
+.ph svg { display: block; width: auto; height: 190px; margin-bottom: 8px; shape-rendering: crispEdges; }
+.ph img { display: block; width: 100%; height: auto; }
+
+/* ---------- comentarios ---------- */
+[hidden] { display: none !important; }
+.cm { margin-top: 18px; }
+.cm-off { margin: 18px 0 4px; }
+.cm-form { display: block; margin: 0 0 24px; }
+.cm-row { margin-bottom: 14px; }
+.cm-row label { display: block; margin-bottom: 8px; font: .7rem/1.6 "Press Start 2P", "Courier New", monospace; }
+.cm-row input, .cm-row textarea { display: block; width: 100%; font: 1.5rem/1.2 "VT323", "Courier New", monospace; color: var(--ink); background: #fff; border: 4px solid var(--ink); border-radius: 0; padding: 8px 10px; box-shadow: inset 0 0 0 3px #d8ecff; }
+.cm-row input { min-height: 48px; }
+.cm-row textarea { min-height: 120px; resize: vertical; }
+.cm-row input:focus-visible, .cm-row textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.cm-count { margin-top: 4px; text-align: right; font-size: 1.15rem; color: var(--muted); }
+.cm-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cm-msg { min-height: 1.4em; margin: 12px 0 0; font-size: 1.4rem; }
+.cm-msg.err { color: #a3202e; }
+.cm-note { margin: 6px 0 0; font-size: 1.2rem; color: var(--muted); }
+.cm-status, .cm-empty { margin: 0 0 12px; font-size: 1.4rem; color: var(--muted); }
+.cm-list { list-style: none; margin: 0; padding: 0; }
+.cm-item { margin: 0 0 14px; padding: 10px 14px 12px; background: #fff; border: 4px solid var(--ink); box-shadow: inset 0 0 0 3px #d8ecff; }
+.cm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 6px; }
+.cm-nick { font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
+.cm-tag { display: inline-block; padding: 5px 6px; font: .7rem/1 "Press Start 2P", "Courier New", monospace; color: var(--ink); text-decoration: none; border: 3px solid var(--ink); }
+.cm-tag.foto { background: var(--gold); }
+.cm-tag.tablon { background: #d8ecff; }
+a.cm-tag:hover { background: var(--red); color: #fff; }
+.cm-time { margin-left: auto; font-size: 1.2rem; color: var(--muted); }
+.cm-text { margin: 0; font-size: 1.5rem; line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cm-more, .cm-retry { margin: 6px 12px 6px 0; }
+.cm-priv { margin-top: 26px; font-size: 1.3rem; }
+.cm-priv summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-size: .7rem; line-height: 1.6; }
+.cm-priv p { font-size: 1.35rem; margin: 8px 0; }
+@media (max-width: 420px) { .cm-time { margin-left: 0; width: 100%; } .pic-cta { top: 8px; left: 8px; } }
+
+/* ---------- página 404 ---------- */
+.nf { max-width: 640px; margin: 0 auto; }
